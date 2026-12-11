@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -6,13 +5,13 @@ import '../providers/product_provider.dart';
 import '../widgets/product_card.dart';
 import 'product_detail_view.dart';
 import 'location_view.dart';
+import 'package_demo_view.dart';
 
 class ProductListView extends StatefulWidget {
   const ProductListView({super.key});
 
   @override
-  State<ProductListView> createState() =>
-      _ProductListViewState();
+  State<ProductListView> createState() => _ProductListViewState();
 }
 
 class _ProductListViewState extends State<ProductListView> {
@@ -51,6 +50,20 @@ class _ProductListViewState extends State<ProductListView> {
                 context,
                 MaterialPageRoute(
                   builder: (_) => const LocationView(),
+                ),
+              );
+            },
+          ),
+
+          // Tombol packages & plugins
+          IconButton(
+            icon: const Icon(Icons.extension),
+            tooltip: 'Packages & Plugins',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const PackageDemoView(),
                 ),
               );
             },
